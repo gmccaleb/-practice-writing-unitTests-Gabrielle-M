@@ -12,11 +12,11 @@
 
 function addItem(cart, item, quantity){
     try{
-    if (quantity >= 1){
+    if (quantity >= 0){
         for (i = 0; i < quantity; i++){
             cart.push(item);
         }
-    } else throw new Error("Quantity must be greater than 0."); // Throws error, not a part of try/catch block
+    } else throw new Error("Quantity must be 0 or greater."); // Throws error, not a part of try/catch block
 } catch(err){
     console.log("Error: ", err.message)
 } finally{
@@ -48,9 +48,7 @@ function removeItem(cart, item){
 }
 }
 
-let cart = [1,2,3,4,5];
-removeItem(cart, 7);
-console.log(cart);
+
 
 // removeItem(cart, 'bread');
 // console.log(cart);
@@ -58,6 +56,9 @@ console.log(cart);
 function getTotalItems(cart){
     return cart.length;
 }
+
+console.log(getTotalItems([]));
+
 
 module.exports = {addItem, removeItem, getTotalItems};
 
