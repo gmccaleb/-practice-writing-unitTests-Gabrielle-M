@@ -8,30 +8,56 @@
 ○ Export the methods using module.exports.
 */
 
-let cart = [2,5,6,3,4,8]
+
 
 function addItem(cart, item, quantity){
-    cart.push(item); 
-    if (quantity > 1)
-        for (i = 1; i < quantity; i++){
+    try{
+    if (quantity >= 1){
+        for (i = 0; i < quantity; i++){
             cart.push(item);
-    }
+        }
+    } else throw new Error("Quantity must be greater than 0."); // Throws error, not a part of try/catch block
+} catch(err){
+    console.log("Error: ", err.message)
+} finally{
+    return cart;
+}
+        
+   
 }
 
-addItem(cart, 7, 5);
-console.log(cart);
+// addItem(cart, 'milk', 1);
+// addItem(cart, 'eggs', 1);
+// addItem(cart, 'bread', 2);
+// console.log(cart);
 
 
 
 function removeItem(cart, item){
+   
     let indexToRemove = cart.indexOf(item);
+     try{
     if (indexToRemove > -1){
         cart.splice(indexToRemove, 1);
-    }
+    } else throw new Error("Item is not in cart");
+    
+} catch(err){
+    console.log('Error, ', err.message);
+} finally {
+    return cart;
 }
+}
+
+let cart = [1,2,3,4,5];
+removeItem(cart, 7);
+console.log(cart);
+
+// removeItem(cart, 'bread');
+// console.log(cart);
 
 function getTotalItems(cart){
     return cart.length;
 }
 
 module.exports = {addItem, removeItem, getTotalItems};
+
