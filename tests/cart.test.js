@@ -35,7 +35,30 @@ describe("Positive tests on cart", function(){
 
     describe("Negative tests on cart", function(){
 
-    test("Should return an empty array",
+    test("Should return the same array if the quantity is lower than 0",
+        function(){
+            expect(shoppingCart.addItem([], 'milk', -1)).toStrictEqual([]);
+
+        });
+        
+        test("Should return the same array if the value to remove is not found",
+        function(){
+            expect(shoppingCart.removeItem(['milk', 'eggs', 'bacon'], 'bread')).toStrictEqual(['milk','eggs', 'bacon']);
+
+        });
+
+        test("Should return 0 if the cart is empty",
+        function(){
+            expect(shoppingCart.getTotalItems([])).toStrictEqual(0);
+
+        });
+    });
+
+
+// Edge cases
+    describe("Edge cases on cart", function(){
+
+    test("Should return the same array if the quantity is 0",
         function(){
             expect(shoppingCart.addItem([], 'milk', 0)).toStrictEqual([]);
 
@@ -49,11 +72,10 @@ describe("Positive tests on cart", function(){
 
         test("Should tell the number of items in the cart",
         function(){
-            expect(shoppingCart.getTotalItems(['milk', 'eggs', 'bacon'])).toStrictEqual(3);
+            expect(shoppingCart.getTotalItems([1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25])).toStrictEqual(25);
 
         });
     });
-
 
 // describe("hello", function() {
 
